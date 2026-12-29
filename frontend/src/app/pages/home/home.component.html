@@ -1,0 +1,92 @@
+<section class="events-section">
+  <a routerLink="/my-bookings">My Bookings</a>
+  <h2>Upcoming Events</h2>
+
+  <!-- Loading message -->
+  <p *ngIf="loading">
+    Loading events...
+  </p>
+
+  <!-- Error message -->
+  <div *ngIf="errorMessage" class="error-message">
+    {{ errorMessage }}
+
+    <button (click)="loadEvents()">
+      Retry
+    </button>
+  </div>
+
+  <!-- No events -->
+  <p *ngIf="!loading && !errorMessage && events.length === 0">
+    No events are currently available.
+  </p>
+
+  <!-- Event cards -->
+  <div
+    class="event-container"
+    *ngIf="!loading && !errorMessage && events.length > 0"
+  >
+
+    <div
+      class="event-card"
+      *ngFor="let event of events"
+    >
+
+      <div class="event-banner">
+        <span>{{ event.category || 'Event' }}</span>
+      </div>
+
+      <div class="event-content">
+
+        <h3>{{ event.nameOfEvent }}</h3>
+
+        <p>
+          <strong>Date:</strong>
+          {{ event.eventDate }}
+        </p>
+
+        <p>
+          <strong>Venue:</strong>
+          {{ event.venue }}
+        </p>
+
+        <p>
+  <strong>Artist:</strong>
+  {{ event.artist }}
+</p>
+
+        <div class="event-footer">
+
+          <div class="price">
+  ₹{{ event.ticketPrice }}
+  <small>/ ticket</small>
+</div>
+
+          <div class="price" *ngIf="event.ticketPrice == null">
+            Price at booking
+          </div>
+
+          <button
+            class="book-button"
+            (click)="bookSeats(event)"
+          >
+            Book Seats
+          </button>
+
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Selected event -->
+  <div
+    class="selected-message"
+    *ngIf="selectedEvent"
+  >
+    You selected:
+    <strong>{{ selectedEvent.nameOfEvent }}</strong>
+  </div>
+
+</section>

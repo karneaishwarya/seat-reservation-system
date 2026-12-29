@@ -1,0 +1,46 @@
+
+<div class="bookings-container">
+
+  <h2>My Bookings</h2>
+
+  <p *ngIf="loading">Loading your bookings...</p>
+
+  <p *ngIf="errorMessage" class="error">
+    {{ errorMessage }}
+  </p>
+
+  <div *ngIf="!loading && !errorMessage">
+
+    <div *ngIf="bookings.length === 0">
+      <h3>No bookings found</h3>
+      <p>You haven't reserved any seats yet.</p>
+    </div>
+
+    <div
+      class="booking-card"
+      *ngFor="let booking of bookings">
+
+      <h3>Booking #{{ booking.id }}</h3>
+
+      <p>
+        <strong>Seat:</strong>
+        {{ booking.seat?.seatNumber || booking.seat?.id }}
+      </p>
+
+      <p>
+        <strong>Booking Date:</strong>
+        {{ booking.createdAt | date:'medium' }}
+      </p>
+
+      <p>
+        <strong>Status:</strong>
+        <span [ngClass]="booking.status.toLowerCase()">
+          {{ booking.status }}
+        </span>
+      </p>
+
+    </div>
+
+  </div>
+
+</div>

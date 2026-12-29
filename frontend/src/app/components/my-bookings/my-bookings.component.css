@@ -1,0 +1,35 @@
+
+.bookings-container {
+  padding: 25px;
+}
+
+.booking-card {
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  padding: 18px;
+  margin-bottom: 15px;
+  background: white;
+}
+
+.booking-card h3 {
+  margin-top: 0;
+}
+
+.error {
+  color: red;
+}
+
+.pending_payment {
+  color: #d97706;
+  font-weight: bold;
+}
+
+.confirmed {
+  color: green;
+  font-weight: bold;
+}
+
+.cancelled {
+  color: red;
+  font-weight: bold;
+}

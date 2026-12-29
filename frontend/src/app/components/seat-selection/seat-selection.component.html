@@ -1,0 +1,104 @@
+<div class="container">
+
+  <h2>Select Your Seats</h2>
+
+  <p>Event ID: {{ eventId }}</p>
+
+  <div class="screen">
+    SCREEN THIS WAY
+  </div>
+
+  <div *ngIf="loading">
+    Loading seats...
+  </div>
+
+  <div *ngIf="errorMessage" class="error">
+    {{ errorMessage }}
+  </div>
+
+  <div
+    class="seat-layout"
+    *ngIf="!loading && !errorMessage">
+
+    <button
+      *ngFor="let seat of seats"
+      class="seat"
+
+      [ngClass]="{
+        'available': seat.status === 'AVAILABLE'
+                     && !isSeatSelected(seat),
+
+        'selected': isSeatSelected(seat),
+
+        'booked': seat.status === 'BOOKED'
+      }"
+
+      [disabled]="seat.status !== 'AVAILABLE'"
+
+      (click)="selectSeat(seat)">
+
+      {{ seat.seatNumber }}
+
+    </button>
+
+  </div>
+
+  <div class="legend">
+
+    <span class="available-box"></span>
+    Available
+
+    <span class="selected-box"></span>
+    Selected
+
+    <span class="booked-box"></span>
+    Booked
+
+  </div>
+
+  <div class="booking-summary">
+
+  <h3>Booking Summary</h3>
+
+  <p>
+    Selected Seats:
+    <strong>{{ selectedSeats.length }}</strong>
+  </p>
+
+  <p>
+    Seat Numbers:
+    <strong>{{ getSelectedSeatNumbers() }}</strong>
+  </p>
+
+  <p>
+    Ticket Price:
+    ₹{{ ticketPrice }}
+  </p>
+
+  <h3>
+    Total Amount: ₹{{ getTotalAmount() }}
+  </h3>
+
+  
+<button
+  (click)="proceedToBooking()"
+  [disabled]="
+    bookingLoading ||
+    selectedSeats.length === 0
+  "
+>
+  {{ bookingLoading ? 'Booking...' : 'Proceed' }}
+</button>
+
+<p *ngIf="bookingSuccessMessage">
+  {{ bookingSuccessMessage }}
+</p>
+
+<p *ngIf="bookingErrorMessage">
+  {{ bookingErrorMessage }}
+</p>
+
+
+</div>
+
+</div>
